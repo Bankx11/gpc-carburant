@@ -1,13 +1,13 @@
 {
   "name": "replica-skill",
-  "description": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+  "description": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT. Fork of Jake Schincariol's replica-skill.",
   "version": "1.0.0",
   "author": {
-    "name": "Jake Schincariol",
-    "url": "https://opusjake.ai"
+    "name": "Bangaly Kaba",
+    "url": "https://github.com/Bankx11"
   },
-  "homepage": "https://github.com/Jakeschincariol/replica-skill",
-  "repository": "https://github.com/Jakeschincariol/replica-skill",
+  "homepage": "https://github.com/Bankx11/replica-skill",
+  "repository": "https://github.com/Bankx11/replica-skill",
   "license": "MIT",
   "keywords": [
     "claude-code",
