@@ -34,10 +34,10 @@ a{color:var(--acc)}
 svg{width:20px;height:20px;flex:none}
 .side .foot{margin-top:auto;padding:12px;font-size:13px;color:#B9CBE3}
 .bksig{font-size:12px;line-height:1.4;color:#B9CBE3;margin:10px 0 8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.18)}.sheet .bksig{color:#5b6679;border-top:1px solid #dfe3ea;text-align:center;margin:12px 0 6px}
-#bksplash{position:fixed;inset:0;z-index:99999;background:#172A55;display:flex;align-items:center;justify-content:center;animation:bkout .45s ease 2.3s forwards}
+#bksplash{position:fixed;inset:0;z-index:99999;background:#172A55;display:flex;align-items:center;justify-content:center;animation:bkout .4s ease 1.2s forwards}
 #bksplash>div{position:absolute;text-align:center;color:#fff;opacity:0}
 #bksplash .s1{animation:bkin .5s ease .1s forwards,bkgone .4s ease 1.2s forwards}
-#bksplash .s2{animation:bkin .55s ease 1.35s forwards}
+#bksplash .s2{animation:bkin .4s ease .05s forwards}
 #bksplash .bkm{width:84px;height:84px;border-radius:20px;background:#fff;color:#172A55;font:800 38px/84px Archivo,system-ui,sans-serif;margin:0 auto 14px}
 #bksplash b{display:block;font:800 22px/1.2 Archivo,system-ui,sans-serif}#bksplash span{display:block;font-size:13px;color:#B9CBE3;margin-top:6px}
 #bksplash img{width:210px;max-width:70vw;background:#fff;border-radius:14px;padding:12px 14px}
@@ -165,7 +165,7 @@ tfoot td{font-weight:800}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t&&t.tHead&&t.tHead.rows[0]&&t.tHead.rows[0].cells[i])?t.tHead.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div id="bksplash" aria-hidden="true"><div class="s1"><div class="bkm">BK</div><b>Bangaly Kaba</b><span>Auteur de l’application</span></div><div class="s2"><img alt="GPC"><span>Gestion du carburant</span></div></div>
+<div id="bksplash" aria-hidden="true"><div class="s2"><img alt="GPC"><span>Gestion du carburant</span></div></div>
 <div id="app"><div class="gate"><div class="card"><h1>GPC Carburant</h1><p class="mut">Chargement de l'application…</p></div></div></div>
 <div id="modal"></div>
 <div id="toast"></div>
@@ -196,7 +196,7 @@ const ROLES={demandeur:'Demandeur (chauffeur, opérateur)',responsable:'Responsa
 const ROLE_S={demandeur:'Demandeur',responsable:'Responsable N1',controleur:'Contrôle N2',direction:'Direction N3',pompiste:'Pompiste',stock:'Stock',logistique:'Logistique',admin:'Admin'};
 const ST={n1:['Vérification du projet','blu'],n2:['Contrôle carburant','blu'],n3:['En cours — Direction','amb'],liv:['Validée — à traiter','amb'],servi:['Traitée — carburant servi','grn'],rejete:['Rejeté','red'],annule:['Annulé','mut']};
 const LV={n1:'Vérification du projet (N1)',n2:'N2 contrôle carburant',n3:'N3 Direction — sortie carburant'};
-const APP_VERSION='2.12.58';const APP_START='2026-12-01';
+const APP_VERSION='2.12.59';const APP_START='2026-12-01';
 const APP_NOTES=['Proposition d’installer l’application sur le téléphone (Android, iPhone, ordinateur)','Notifications sonores : alerte sur le téléphone du valideur et du pompiste','Écarts de la citerne : stock théorique selon index de pompe, jaugeage réel, écart en litres et en GNF (Excel et PDF)','Onglet Fiche d’allocation carburant pour le pompiste ; un compteur qui ne bouge pas ou recule est refusé','Références de consommation apprises sur l’activité réelle (plus de référence constructeur) ; fiche véhicule avec courbe, Excel et PDF','Rapports : onglet Analyse & graphiques (par projet, site, service, véhicule ; niveaux normale/moyenne/élevée ; Excel et PDF)','Index de pompe début/fin : les litres servis se calculent seuls ; compteurs km et heures relevés à la délivrance','Le pompiste ne voit une demande qu’après validation de la Direction','Sites et projets : le projet s’affiche seul quand on choisit le site','Stock actuel de la citerne saisi dans l’onglet Citerne & stock','Le stock et les rentrées de carburant sont réservés aux personnes autorisées par l’administrateur (rôle Stock)','Le demandeur ne voit que ses propres demandes','Double compteur : kilomètres et heures pour les engins qui ont les deux (consommation L/100 km et L/h)','Signature du superviseur carburant à la délivrance','Rapports en Excel (.xlsx) et en PDF','Signature électronique du demandeur sur chaque demande','La Direction Industrie / gestionnaire carburant valide la sortie avant que le pompiste soit prévenu','Choix des validateurs désignés dans Réglages','Fiche chauffeur : photo, matricule, clé Dallas et code personnel','Le chauffeur confirme la réception avec son code et sa signature (ou chauffeur en location)','Ticket de sortie carburant en PDF','Annonce automatique des nouvelles versions'];
 const vnum=v=>String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
 const DEF={org:'GPC',prix:12000,seuilDir:200,n1:false,n2:false,stationDir:true,dirAll:true,projets:['BTP2025_CKY_CBT — Centrale d\'enrobage','Autoroute','Fanyé','Parc Urbain','Lambanyi','Direction','Résidences'],services:['Voirie','Bâtiments','Mine','Rio','Logistique','Administration'],cuve:30000,sites:['AEROPORT ; BTP2023_SGA_104','BAMBETO ; BTP2025_CKY_CBN','GBESSIA ; ZZZZZZZ','KOUNTIA ; BASE_LOG','LANSANAYAH ; BTP2023_MIT_003','NONGO ; BTP2025_AGE_007','PAR-URB ; BTP2024_RIO_005','WANINDARA ; BTP2023_MIT_003','LAMBANYI ; BTP2025_AGE_006','KONDEBOUNGNI ; BTP2025_AGE_006','DAMBOPA ; BTP2025_AGE_006','FARANDOU ; BTP2024_SIM_005','GBESSIA-CENTRALE ; BTP2025_CKY_CBT','GBESSIA-PREFAB ; BTP2025_CKY_PRF','SIGUIRI ; SIGUIRI','GBESSIA-PROJET ; BTP2025_AGE_006','GARAGE ; BTP2025_CKY_EQP','DIRECTION ; DIRECTION','GBESSIA-TOPO ; ZZZZZZZ','MADINA ; BTP2025_AGE_004','GBESSIA-LABO ; BTP2025_CKY_LAB','KIPE TRONCON 5 ; BTP2025_MIT_003','CITERNE GAZ-OIL ; ZZZZZZZ','ADMIN KIPE ; ZZZZZZZ','GBESSIA-LOG ; BTP2025_CKY_EQP','KIPE-T2 ; BTP2025_MIT_007','KOLOMA ; BTP2025_CLT_007','FANYE ; BTP2026_AGE_001','SONFONIA ; BTP2023_MES_004','SIMANDOU ; SIMANDOU','KANKAN ; BTP2026_AGE_002','AUTOROUTE ; BTP2025_AGE_004','TANENE ; BTP2026_AGE_005'],stockRef:{litres:0,date:today()}};
@@ -867,7 +867,7 @@ function bkSig(){return '<div class="bksig" data-bk="1">Conçu par <b>'+BKA+'</b
   const lg=document.querySelector('.sheet [data-act=logout]');if(lg)ensure(lg.parentNode,lg,'bksig',sig);
   const v=document.getElementById('view');if(v){const b=v.querySelector('.bkfoot');if(!b||!okEl(b)){if(b)b.remove();const n=mk('bkfoot','Application conçue et développée par <b>'+BKA+'</b><br>© 2026 · Tous droits réservés');n.style.cssText=st+';text-align:center;color:#7a869a;padding:20px 8px 10px;line-height:1.5';v.appendChild(n)}}
  }catch(e){}}
- try{const im=document.querySelector('#bksplash img');if(im)im.src=LOGO;setTimeout(()=>{const s=document.getElementById('bksplash');s&&s.remove()},3200)}catch(e){}
+ try{const im=document.querySelector('#bksplash img');if(im)im.src=LOGO;setTimeout(()=>{const s=document.getElementById('bksplash');s&&s.remove()},2000)}catch(e){}
  let n=0;setInterval(()=>{if(document.hidden)return;if(++n>2000)return;fix()},2000);setTimeout(fix,1500)
 })();
 function vAnalyse(){return vAnalyse0()+vActiv()+vPrises()+vLoc()}
