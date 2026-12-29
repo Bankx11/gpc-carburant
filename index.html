@@ -164,6 +164,115 @@ tfoot td{font-weight:800}
 .upd{background:#0E5A3A;color:#fff;padding:10px max(3vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600}
 .upd .btn{background:#fff;color:#0E5A3A;min-height:40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== COUCHE DESIGN v2.13 — ajout seul, aucune règle existante supprimée (retour arrière : retirer ce bloc) ===== */
+:root{--r1:12px;--r2:18px;--sh1:0 1px 2px rgba(16,32,64,.06),0 2px 8px rgba(16,32,64,.05);--sh2:0 2px 4px rgba(16,32,64,.07),0 10px 28px rgba(16,32,64,.10);--grad:linear-gradient(135deg,#172A55 0%,#2C4C8C 100%);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=dark],:root:not([data-theme=light]){--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 8px 28px rgba(0,0,0,.45)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--sh1:0 1px 2px rgba(16,32,64,.06),0 2px 8px rgba(16,32,64,.05);--sh2:0 2px 4px rgba(16,32,64,.07),0 10px 28px rgba(16,32,64,.10)}}
+body{background:var(--bg);background-image:radial-gradient(1200px 380px at 50% -120px,light-dark(rgba(44,76,140,.10),rgba(106,149,196,.10)),transparent 70%);background-repeat:no-repeat}
+/* Navigation */
+.side{background:linear-gradient(185deg,#12224A 0%,#172A55 55%,#1D3568 100%);box-shadow:2px 0 18px rgba(10,20,45,.18)}
+.side a{position:relative;transition:background .18s var(--ease),transform .18s var(--ease),color .18s}
+.side a:hover:not(.on){background:rgba(255,255,255,.10);transform:translateX(2px)}
+.side a.on{background:#fff;color:#172A55;box-shadow:0 4px 14px rgba(0,0,0,.20)}
+.side a.on::before{content:'';position:absolute;left:-14px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:#6A95C4}
+.top{backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);background:light-dark(rgba(255,255,255,.86),rgba(19,28,46,.86));box-shadow:0 1px 0 var(--line),0 6px 18px rgba(16,32,64,.05)}
+.top h1{letter-spacing:-.01em}
+.icon{box-shadow:var(--sh1);transition:transform .15s var(--ease),box-shadow .15s,border-color .15s}
+.icon:hover{border-color:var(--steel);box-shadow:var(--sh2)}.icon:active{transform:scale(.94)}
+.av{background:linear-gradient(135deg,#9CC0E8,#6A95C4);box-shadow:0 2px 8px rgba(23,42,85,.25)}
+.tabs{background:light-dark(rgba(255,255,255,.92),rgba(19,28,46,.92));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -8px 24px rgba(16,32,64,.08);border-top:1px solid var(--line)}
+.tabs a{transition:color .15s,transform .15s var(--ease)}.tabs a:active{transform:scale(.92)}
+.tabs a.on svg{filter:drop-shadow(0 2px 4px rgba(44,76,140,.35))}
+.tabs a.on::after{content:'';width:18px;height:3px;border-radius:2px;background:var(--steel);margin-top:1px}
+.tabs .p{background:var(--grad);box-shadow:0 10px 22px rgba(23,42,85,.38),0 0 0 4px var(--bg);transition:transform .18s var(--ease)}.tabs .p:active{transform:scale(.92)}
+/* Cartes */
+.card{border-radius:var(--r2);box-shadow:var(--sh1);transition:box-shadow .2s var(--ease),transform .2s var(--ease),border-color .2s}
+.h2{letter-spacing:-.005em}
+.h2::before{content:'';display:inline-block;width:4px;height:.95em;border-radius:2px;background:linear-gradient(180deg,#6A95C4,#2C4C8C);margin-right:9px;vertical-align:-.12em}
+.man-hero .h2::before,.gate .h2::before,.dbx .h2::before{display:none}
+/* Indicateurs */
+.kpi{position:relative;overflow:hidden;padding-top:18px}
+.kpi::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.kpi:nth-child(4n+2)::before{background:linear-gradient(90deg,#0E5A3A,#3FA877)}
+.kpi:nth-child(4n+3)::before{background:linear-gradient(90deg,#7A5000,#E0A33A)}
+.kpi:nth-child(4n+4)::before{background:linear-gradient(90deg,#6A95C4,#9CC0E8)}
+.kpi .v{letter-spacing:-.02em}
+.kpi:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+/* Bons à souches */
+.bon{overflow:hidden;border-radius:16px;box-shadow:var(--sh1);transition:transform .18s var(--ease),box-shadow .18s,border-color .18s;position:relative}
+.bon:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--steel)}
+.bon:active{transform:scale(.99)}
+.stub{border-left-width:2px;position:relative}
+.stub::before,.stub::after{content:'';position:absolute;left:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.stub::before{top:-18px}.stub::after{bottom:-18px}
+.lit{letter-spacing:-.02em}
+.st{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);letter-spacing:.02em;transition:transform .2s var(--ease)}
+.bon:hover .st{transform:rotate(-3deg) scale(1.04)}
+.tag{border-radius:7px;padding:2px 8px}
+.pill{border-radius:14px;padding:3px 10px;border:1px solid light-dark(rgba(23,42,85,.10),rgba(156,192,232,.18))}
+/* Boutons */
+.btn{background:var(--grad);box-shadow:0 2px 6px rgba(23,42,85,.25),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .15s var(--ease),box-shadow .2s var(--ease),filter .2s,background .2s;letter-spacing:.005em;-webkit-tap-highlight-color:transparent}
+.btn:hover:not(:disabled){box-shadow:0 8px 20px rgba(23,42,85,.32),inset 0 1px 0 rgba(255,255,255,.2);filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:0 1px 3px rgba(23,42,85,.3)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--acc);border:1.5px solid var(--line)}
+.btn.ghost:hover:not(:disabled){background:var(--blubg);border-color:var(--steel);box-shadow:none;filter:none}
+.btn.rd{background:linear-gradient(135deg,#9E1F18,#C93A31);box-shadow:0 2px 6px rgba(179,38,30,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.ok{background:linear-gradient(135deg,#0A4A30,#17835A);box-shadow:0 2px 6px rgba(14,90,58,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn svg{width:18px;height:18px}
+.btn:disabled{filter:grayscale(.3)}
+.chip{box-shadow:var(--sh1);transition:all .16s var(--ease)}
+.chip:hover{border-color:var(--steel);transform:translateY(-1px)}
+.chip.on{background:var(--grad);border-color:transparent;box-shadow:0 4px 12px rgba(23,42,85,.3)}
+.new{background:var(--grad);box-shadow:0 10px 26px rgba(23,42,85,.30);position:relative;overflow:hidden;transition:transform .18s var(--ease),box-shadow .2s}
+.new::after{content:'';position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(156,192,232,.35),transparent 70%)}
+.new:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(23,42,85,.38)}.new:active{transform:scale(.99)}
+/* Formulaires */
+input,select,textarea{background:light-dark(#F7F9FC,#0F1829);transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#B8C6DC,#3A4C70)}
+input:focus,select:focus,textarea:focus{background:var(--card);border-color:var(--steel);box-shadow:0 0 0 4px rgba(106,149,196,.28)}
+.seg label{transition:all .15s var(--ease);box-shadow:var(--sh1)}
+.seg label:hover{border-color:var(--steel)}
+.seg label:has(input:checked){box-shadow:0 0 0 3px rgba(106,149,196,.28)}
+.note{border-radius:14px;border:1px solid transparent;border-left-width:5px;box-shadow:var(--sh1)}
+.note.amb{border-color:light-dark(#EBCB86,#5A4719)}.note.red{border-color:light-dark(#E8A9A5,#6B2D2F)}.note.grn{border-color:light-dark(#9FD5B8,#1F5A41)}.note.blu{border-color:light-dark(#BFD1EA,#2C4170)}
+/* Tableaux */
+.scroll{border-radius:14px}
+table{border-collapse:separate;border-spacing:0}
+th{text-transform:uppercase;letter-spacing:.05em;font-size:11px;background:light-dark(#F4F7FB,#172238);border-bottom:2px solid var(--line)}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+tbody tr{transition:background .12s}
+tbody tr:nth-child(even){background:light-dark(rgba(23,42,85,.025),rgba(255,255,255,.025))}
+tbody tr:hover{background:light-dark(rgba(106,149,196,.12),rgba(106,149,196,.14))}
+tfoot td{background:light-dark(#F4F7FB,#172238);border-top:2px solid var(--line)}
+/* Graphiques */
+.tr{height:12px;border-radius:6px;background:light-dark(#E6ECF5,#233252);box-shadow:inset 0 1px 2px rgba(16,32,64,.10)}
+.tr i{background:linear-gradient(90deg,#4F7FB5,#8DB3DC);border-radius:6px;transition:width .7s var(--ease)}
+.tr i.hi{background:linear-gradient(90deg,#B3261E,#E0605A)}
+.cols i{background:linear-gradient(180deg,#8DB3DC,#4F7FB5);border-radius:6px 6px 0 0;transition:height .7s var(--ease)}
+.cols div.today i{background:linear-gradient(180deg,#2C4C8C,#172A55);box-shadow:0 0 0 2px rgba(106,149,196,.35)}
+:root[data-theme=dark] .cols div.today i{background:linear-gradient(180deg,#CFE2F7,#9CC0E8)}
+.cols div:hover i{filter:brightness(1.1)}
+.cuve{box-shadow:inset 0 3px 10px rgba(16,32,64,.15),var(--sh1)}
+.cuve i{box-shadow:inset 0 3px 6px rgba(255,255,255,.35)}
+.big{letter-spacing:-.02em}
+/* Fenêtres et messages */
+.modal{background:rgba(8,14,28,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:mfade .2s ease}
+.sheet{box-shadow:0 -12px 40px rgba(8,14,28,.35);animation:msheet .28s var(--ease)}
+@media(min-width:861px){.sheet{box-shadow:0 24px 70px rgba(8,14,28,.45)}}
+@keyframes mfade{from{opacity:0}}@keyframes msheet{from{opacity:.4;transform:translateY(24px)}}
+.toast{border-radius:14px;background:linear-gradient(135deg,#10214A,#2C4C8C);box-shadow:0 14px 36px rgba(8,14,28,.35)}
+.msg{box-shadow:var(--sh1)}.msg.me{background:linear-gradient(135deg,light-dark(#E4EDFA,#1F3158),light-dark(#EEF3FA,#1B2A48))}
+.upd{background:linear-gradient(135deg,#0A4A30,#17835A);box-shadow:0 4px 14px rgba(14,90,58,.3)}
+.gate{background:radial-gradient(900px 500px at 20% 0%,#2C4C8C,transparent 60%),linear-gradient(160deg,#10214A,#172A55 60%,#1D3568)}
+.gate .card{box-shadow:0 24px 70px rgba(5,12,30,.5)}
+.man-hero{box-shadow:0 12px 30px rgba(23,42,85,.28)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;background:light-dark(rgba(23,42,85,.02),rgba(255,255,255,.02))}
+/* Détails */
+::selection{background:rgba(106,149,196,.35)}
+*{scrollbar-width:thin;scrollbar-color:light-dark(#B8C6DC,#3A4C70) transparent}
+@media(hover:none){.bon:hover,.kpi:hover,.btn:hover:not(:disabled),.chip:hover,.new:hover{transform:none}}
+@media print{.side,.tabs,.top,.upd{display:none!important}.card{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t&&t.tHead&&t.tHead.rows[0]&&t.tHead.rows[0].cells[i])?t.tHead.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -199,7 +308,7 @@ const ROLES={demandeur:'Demandeur (chauffeur, opérateur)',responsable:'Responsa
 const ROLE_S={demandeur:'Demandeur',responsable:'Responsable N1',controleur:'Contrôle N2',direction:'Direction N3',pompiste:'Pompiste',stock:'Stock',logistique:'Logistique',pointeur:'Pointeur',garage:'Garage / Achats',admin:'Admin'};
 const ST={n1:['Vérification du projet','blu'],n2:['Contrôle carburant','blu'],n3:['En cours — Direction','amb'],liv:['Validée — à traiter','amb'],servi:['Traitée — carburant servi','grn'],rejete:['Rejeté','red'],annule:['Annulé','mut']};
 const LV={n1:'Vérification du projet (N1)',n2:'N2 contrôle carburant',n3:'N3 Direction — sortie carburant'};
-const APP_VERSION='2.12.172';const APP_START='2026-12-01';const NOV_ADM='e8f5d5c0-451d-4ef8-bdc6-adf3d0203138';function appStart(){return(typeof S!=='undefined'&&S&&S.uid===NOV_ADM)?'2026-11-02':APP_START}
+const APP_VERSION='2.13.173';const APP_START='2026-12-01';const NOV_ADM='e8f5d5c0-451d-4ef8-bdc6-adf3d0203138';function appStart(){return(typeof S!=='undefined'&&S&&S.uid===NOV_ADM)?'2026-11-02':APP_START}
 const APP_NOTES=['Proposition d’installer l’application sur le téléphone (Android, iPhone, ordinateur)','Notifications sonores : alerte sur le téléphone du valideur et du pompiste','Écarts de la citerne : stock théorique selon index de pompe, jaugeage réel, écart en litres et en GNF (Excel et PDF)','Onglet Fiche d’allocation carburant pour le pompiste ; un compteur qui ne bouge pas ou recule est refusé','Références de consommation apprises sur l’activité réelle (plus de référence constructeur) ; fiche véhicule avec courbe, Excel et PDF','Rapports : onglet Analyse & graphiques (par projet, site, service, véhicule ; niveaux normale/moyenne/élevée ; Excel et PDF)','Index de pompe début/fin : les litres servis se calculent seuls ; compteurs km et heures relevés à la délivrance','Le pompiste ne voit une demande qu’après validation de la Direction','Sites et projets : le projet s’affiche seul quand on choisit le site','Stock actuel de la citerne saisi dans l’onglet Citerne & stock','Le stock et les rentrées de carburant sont réservés aux personnes autorisées par l’administrateur (rôle Stock)','Le demandeur ne voit que ses propres demandes','Double compteur : kilomètres et heures pour les engins qui ont les deux (consommation L/100 km et L/h)','Signature du superviseur carburant à la délivrance','Rapports en Excel (.xlsx) et en PDF','Signature électronique du demandeur sur chaque demande','La Direction Industrie / gestionnaire carburant valide la sortie avant que le pompiste soit prévenu','Choix des validateurs désignés dans Réglages','Fiche chauffeur : photo, matricule, clé Dallas et code personnel','Le chauffeur confirme la réception avec son code et sa signature (ou chauffeur en location)','Ticket de sortie carburant en PDF','Annonce automatique des nouvelles versions'];
 const vnum=v=>String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
 const DEF={org:'GPC',prix:12000,seuilDir:200,n1:false,n2:false,stationDir:true,dirAll:true,projets:['BTP2025_CKY_CBT — Centrale d\'enrobage','Autoroute','Fanyé','Parc Urbain','Lambanyi','Direction','Résidences'],services:['Voirie','Bâtiments','Rio','Logistique','Administration'],cuve:30000,sites:['AEROPORT ; BTP2023_SGA_104','BAMBETO ; BTP2025_CKY_CBN','GBESSIA ; ZZZZZZZ','KOUNTIA ; BASE_LOG','LANSANAYAH ; BTP2023_MIT_003','NONGO ; BTP2025_AGE_007','PAR-URB ; BTP2024_RIO_005','WANINDARA ; BTP2023_MIT_003','LAMBANYI ; BTP2025_AGE_006','KONDEBOUNGNI ; BTP2025_AGE_006','DAMBOPA ; BTP2025_AGE_006','FARANDOU ; BTP2024_SIM_005','GBESSIA-CENTRALE ; BTP2025_CKY_CBT','GBESSIA-PREFAB ; BTP2025_CKY_PRF','SIGUIRI ; SIGUIRI','GBESSIA-PROJET ; BTP2025_AGE_006','GARAGE ; BTP2025_CKY_EQP','DIRECTION ; DIRECTION','GBESSIA-TOPO ; ZZZZZZZ','MADINA ; BTP2025_AGE_004','GBESSIA-LABO ; BTP2025_CKY_LAB','KIPE TRONCON 5 ; BTP2025_MIT_003','CITERNE GAZ-OIL ; ZZZZZZZ','ADMIN KIPE ; ZZZZZZZ','GBESSIA-LOG ; BTP2025_CKY_EQP','KIPE-T2 ; BTP2025_MIT_007','KOLOMA ; BTP2025_CLT_007','FANYE ; BTP2026_AGE_001','SONFONIA ; BTP2023_MES_004','SIMANDOU ; SIMANDOU','KANKAN ; BTP2026_AGE_002','AUTOROUTE ; BTP2025_AGE_004','TANENE ; BTP2026_AGE_005'],stockRef:{litres:0,date:today()}};
