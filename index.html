@@ -272,6 +272,42 @@ tfoot td{background:light-dark(#F4F7FB,#172238);border-top:2px solid var(--line)
 *{scrollbar-width:thin;scrollbar-color:light-dark(#B8C6DC,#3A4C70) transparent}
 @media(hover:none){.bon:hover,.kpi:hover,.btn:hover:not(:disabled),.chip:hover,.new:hover{transform:none}}
 @media print{.side,.tabs,.top,.upd{display:none!important}.card{box-shadow:none}}
+/* ===== COUCHE TÉLÉPHONE v2.13.174 — en-tête compact, onglets défilants, bandeau au-dessus de la barre du bas ===== */
+.gtabs{flex-wrap:nowrap}
+@media(max-width:860px){
+ #engBan{left:10px!important;right:10px!important;max-width:none!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;border-radius:14px!important;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+}
+@media(max-width:600px){
+ .top{flex-wrap:wrap;align-items:center;gap:6px 8px;padding:calc(8px + env(safe-area-inset-top)) 14px 10px}
+ .top .mk{width:32px;order:1;margin-right:auto}
+ .top .langsw{order:2;margin:0}.top .langsw button{min-height:32px;padding:5px 10px}
+ .top>.icon,.top>button.icon{order:3;width:38px;height:38px;border-radius:19px}.top>.icon svg{width:18px;height:18px}
+ .top .av{order:4;width:38px;height:38px;border-radius:19px;font-size:14px}
+ .top .tt{order:5;flex:1 1 100%;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;padding-top:2px}
+ .top h1{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+ .top .sub{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+ .view{padding:12px 12px 120px;gap:12px}
+ .card{padding:14px;border-radius:16px;gap:10px}
+ .h2{font-size:16px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kpi{padding:14px 12px 12px}.kpi .v{font-size:24px}.kpi .l{font-size:12px}
+ .bon{padding:12px;gap:10px}
+ .btns:not(.gtabs){gap:8px}.btns:not(.gtabs)>.btn{flex:1 1 calc(50% - 8px);padding:0 12px;min-height:46px}
+ .gtabs{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin:0 -14px 8px!important;padding:2px 14px 8px;scrollbar-width:none}
+ .gtabs::-webkit-scrollbar{display:none}
+ .gtabs>.btn{flex:none;scroll-snap-align:start;min-height:40px;padding:0 15px;font-size:14px;white-space:nowrap}
+ .chips{margin:0 -12px;padding:2px 12px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+ .fg{grid-template-columns:1fr;gap:12px}
+ .sheet{max-height:94vh;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+ .sheet::before{content:'';display:block;width:42px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 4px}
+ .tabs{padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+ .tabs a{font-size:10.5px;gap:3px}.tabs a svg{width:22px;height:22px}
+ .new{padding:16px 18px;border-radius:16px}
+ .toast{top:calc(10px + env(safe-area-inset-top));width:calc(100vw - 24px);text-align:center}
+ .upd{padding:10px 14px}
+ .man-hero h2{font-size:20px}
+}
+@media(max-width:380px){.top h1{font-size:18px}.kpi .v{font-size:22px}.gtabs>.btn{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t&&t.tHead&&t.tHead.rows[0]&&t.tHead.rows[0].cells[i])?t.tHead.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
@@ -308,7 +344,7 @@ const ROLES={demandeur:'Demandeur (chauffeur, opérateur)',responsable:'Responsa
 const ROLE_S={demandeur:'Demandeur',responsable:'Responsable N1',controleur:'Contrôle N2',direction:'Direction N3',pompiste:'Pompiste',stock:'Stock',logistique:'Logistique',pointeur:'Pointeur',garage:'Garage / Achats',admin:'Admin'};
 const ST={n1:['Vérification du projet','blu'],n2:['Contrôle carburant','blu'],n3:['En cours — Direction','amb'],liv:['Validée — à traiter','amb'],servi:['Traitée — carburant servi','grn'],rejete:['Rejeté','red'],annule:['Annulé','mut']};
 const LV={n1:'Vérification du projet (N1)',n2:'N2 contrôle carburant',n3:'N3 Direction — sortie carburant'};
-const APP_VERSION='2.13.173';const APP_START='2026-12-01';const NOV_ADM='e8f5d5c0-451d-4ef8-bdc6-adf3d0203138';function appStart(){return(typeof S!=='undefined'&&S&&S.uid===NOV_ADM)?'2026-11-02':APP_START}
+const APP_VERSION='2.13.174';const APP_START='2026-12-01';const NOV_ADM='e8f5d5c0-451d-4ef8-bdc6-adf3d0203138';function appStart(){return(typeof S!=='undefined'&&S&&S.uid===NOV_ADM)?'2026-11-02':APP_START}
 const APP_NOTES=['Proposition d’installer l’application sur le téléphone (Android, iPhone, ordinateur)','Notifications sonores : alerte sur le téléphone du valideur et du pompiste','Écarts de la citerne : stock théorique selon index de pompe, jaugeage réel, écart en litres et en GNF (Excel et PDF)','Onglet Fiche d’allocation carburant pour le pompiste ; un compteur qui ne bouge pas ou recule est refusé','Références de consommation apprises sur l’activité réelle (plus de référence constructeur) ; fiche véhicule avec courbe, Excel et PDF','Rapports : onglet Analyse & graphiques (par projet, site, service, véhicule ; niveaux normale/moyenne/élevée ; Excel et PDF)','Index de pompe début/fin : les litres servis se calculent seuls ; compteurs km et heures relevés à la délivrance','Le pompiste ne voit une demande qu’après validation de la Direction','Sites et projets : le projet s’affiche seul quand on choisit le site','Stock actuel de la citerne saisi dans l’onglet Citerne & stock','Le stock et les rentrées de carburant sont réservés aux personnes autorisées par l’administrateur (rôle Stock)','Le demandeur ne voit que ses propres demandes','Double compteur : kilomètres et heures pour les engins qui ont les deux (consommation L/100 km et L/h)','Signature du superviseur carburant à la délivrance','Rapports en Excel (.xlsx) et en PDF','Signature électronique du demandeur sur chaque demande','La Direction Industrie / gestionnaire carburant valide la sortie avant que le pompiste soit prévenu','Choix des validateurs désignés dans Réglages','Fiche chauffeur : photo, matricule, clé Dallas et code personnel','Le chauffeur confirme la réception avec son code et sa signature (ou chauffeur en location)','Ticket de sortie carburant en PDF','Annonce automatique des nouvelles versions'];
 const vnum=v=>String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0);
 const DEF={org:'GPC',prix:12000,seuilDir:200,n1:false,n2:false,stationDir:true,dirAll:true,projets:['BTP2025_CKY_CBT — Centrale d\'enrobage','Autoroute','Fanyé','Parc Urbain','Lambanyi','Direction','Résidences'],services:['Voirie','Bâtiments','Rio','Logistique','Administration'],cuve:30000,sites:['AEROPORT ; BTP2023_SGA_104','BAMBETO ; BTP2025_CKY_CBN','GBESSIA ; ZZZZZZZ','KOUNTIA ; BASE_LOG','LANSANAYAH ; BTP2023_MIT_003','NONGO ; BTP2025_AGE_007','PAR-URB ; BTP2024_RIO_005','WANINDARA ; BTP2023_MIT_003','LAMBANYI ; BTP2025_AGE_006','KONDEBOUNGNI ; BTP2025_AGE_006','DAMBOPA ; BTP2025_AGE_006','FARANDOU ; BTP2024_SIM_005','GBESSIA-CENTRALE ; BTP2025_CKY_CBT','GBESSIA-PREFAB ; BTP2025_CKY_PRF','SIGUIRI ; SIGUIRI','GBESSIA-PROJET ; BTP2025_AGE_006','GARAGE ; BTP2025_CKY_EQP','DIRECTION ; DIRECTION','GBESSIA-TOPO ; ZZZZZZZ','MADINA ; BTP2025_AGE_004','GBESSIA-LABO ; BTP2025_CKY_LAB','KIPE TRONCON 5 ; BTP2025_MIT_003','CITERNE GAZ-OIL ; ZZZZZZZ','ADMIN KIPE ; ZZZZZZZ','GBESSIA-LOG ; BTP2025_CKY_EQP','KIPE-T2 ; BTP2025_MIT_007','KOLOMA ; BTP2025_CLT_007','FANYE ; BTP2026_AGE_001','SONFONIA ; BTP2023_MES_004','SIMANDOU ; SIMANDOU','KANKAN ; BTP2026_AGE_002','AUTOROUTE ; BTP2025_AGE_004','TANENE ; BTP2026_AGE_005'],stockRef:{litres:0,date:today()}};
@@ -1627,7 +1663,7 @@ const gPill=t=>'<span style="padding:2px 8px;border-radius:10px;background:#e8ee
 function vGarage(){
  if(!gAcc())return '<section class="card"><h2 class="h2">Garage</h2><div class="hint">Cette rubrique est en préparation. Elle sera ouverte bientôt.</div></section>';
  const T=[['board','Tableau'],['panne','Pannes déclarées'],['ot','Ordres de travail'],['da','DA et DF'],['plan','Planning de maintenance'],['hist','Historique'],['rap','Rapports']],t=S.gTab||'board',b=garBadge();if(GMC.some(c=>c[0]===t)){S.gPm=t;t=S.gTab='plan'}
- const tabs='<div class="btns" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-gact="tab" data-v="'+k+'">'+l+(k==='board'&&b?' ('+b+')':'')+'</button>').join('')+'<a class="btn ghost" href="#magasin">Magasin (stock)</a></div>';
+ const tabs='<div class="btns gtabs" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-gact="tab" data-v="'+k+'">'+l+(k==='board'&&b?' ('+b+')':'')+'</button>').join('')+'<a class="btn ghost" href="#magasin">Magasin (stock)</a></div>';
  const body=({board:gBoard,panne:gPannes,ot:gOT,da:gDA,plan:gPlan,hist:gHist,rap:()=>gRptV('Garage')}[t]||gBoard)();
  return '<section class="card"><h2 class="h2">Garage : atelier et maintenance du parc</h2>'+tabs+'</section>'+body}
 
@@ -1879,7 +1915,7 @@ async function gStockIn(key,qty,pu,ctx){const I=Object.assign({},gPieces()),a=I[
 function vMagasin(){
  if(!gAcc())return '<section class="card"><h2 class="h2">Magasin</h2><div class="hint">Cette rubrique est en préparation. Elle sera ouverte bientôt.</div></section>';
  const dsN=gAll('ds').filter(gDsOpen).length,rcN=gAll('bc').filter(gBcOpen).length,T=[['now','Stock actuel'],['rec','À recevoir'+(rcN?' ('+rcN+')':'')],['ds','Demandes de sortie'+(dsN?' ('+dsN+')':'')],['in','Réceptions (entrées)'],['out','Sorties'],['art','Articles'],['mv','Mouvements'],['inv','Inventaire'],['rap','Rapport']],t=S.mTab||'now';
- const tabs='<div class="btns" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-mact="tab" data-v="'+k+'">'+l+'</button>').join('')+'<a class="btn ghost" href="#garage">Garage</a></div>';
+ const tabs='<div class="btns gtabs" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-mact="tab" data-v="'+k+'">'+l+'</button>').join('')+'<a class="btn ghost" href="#garage">Garage</a></div>';
  const body=({now:mNow,rec:mRec,ds:mDs,in:mIn,out:mOut,art:mArt,mv:mMv,inv:mInv,rap:mRap}[t]||mNow)();
  return '<section class="card"><h2 class="h2">Magasin : stock des pièces</h2>'+tabs+'</section>'+body}
 
@@ -2138,7 +2174,7 @@ function achV(){
  if(!gAcc())return '<section class="card"><h2 class="h2">Achats et approvisionnement</h2><div class="hint">Cette rubrique est en préparation. Elle sera ouverte bientôt.</div></section>';
  const nDA=gAll('da').filter(d=>d.status==='demandee').length,nSg=gAll('bc').filter(c=>c.status==='sign').length,nRc=gAll('bc').filter(gBcOpen).length,nRl=gAll('bc').filter(aBcLate).length,nFa=gAll('fac').filter(f=>f.status==='saisie'||facLate(f)).length;
  const T=[['dash','Tableau de bord'],['da','Demandes à traiter'+(nDA?' ('+nDA+')':'')],['bc','Bons de commande'+(nSg?' ('+nSg+' à signer)':'')],['rec','Réceptions (BL)'+(nRc?' ('+nRc+')':'')],['fac','Factures'+(nFa?' ('+nFa+')':'')],['fou','Fournisseurs'],['rel','Suivi et relances'+(nRl?' ('+nRl+')':'')],['rap','Rapports'],['sig','Signatures et cachets']],t=S.aTab||'dash';
- const tabs='<div class="btns" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-aact="tab" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
+ const tabs='<div class="btns gtabs" style="flex-wrap:wrap;margin-bottom:10px">'+T.map(([k,l])=>'<button class="btn'+(t===k?'':' ghost')+'" data-aact="tab" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
  const body=({dash:achDash,da:achDA,bc:achBC,rec:achRec,fac:achFac,fou:achFou,rel:achRel,rap:achRap,sig:achSig}[t]||achDash)();
  return '<section class="card"><h2 class="h2">Achats et approvisionnement</h2><div class="hint">Circuit : demande d’achat (DA) → devis → bon de commande signé → réception du bon de livraison (BL) → entrée en stock → facture du fournisseur → paiement.</div>'+tabs+'</section>'+body}
 function aPerUI(){return '<section class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><div class="f" style="max-width:170px"><label for="grf">Du</label><input id="grf" type="date" value="'+esc(gFr())+'" max="'+today()+'" data-grd="fr"></div><div class="f" style="max-width:170px"><label for="grt">Au</label><input id="grt" type="date" value="'+esc(gTo())+'" max="'+today()+'" data-grd="to"></div></div><div class="btns" style="margin-top:6px"><button class="btn ghost" data-grq="day">Aujourd’hui</button><button class="btn ghost" data-grq="week">7 derniers jours</button><button class="btn ghost" data-grq="mon">Ce mois</button><button class="btn ghost" data-grq="pm">Mois dernier</button></div><div class="hint">Période : '+esc(gPer())+'</div></section>'}
