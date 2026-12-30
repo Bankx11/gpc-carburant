@@ -8,6 +8,18 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
   });
   window.gpcSB = sb;
+  /* lien « mot de passe oublié » : le jeton arrive dans l'adresse (#access_token=...&type=recovery) ; on le garde puis on nettoie l'adresse */
+  var REC = null;
+  try {
+    var hp = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
+    if (hp.get('type') === 'recovery' && hp.get('access_token')) {
+      REC = { access_token: hp.get('access_token'), refresh_token: hp.get('refresh_token') || '' };
+      history.replaceState(null, '', location.pathname + location.search);
+    } else if (hp.get('error_code') || hp.get('error_description')) {
+      REC = { error: true };
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) { /* ignoré */ }
   var COLS = 'path,coll,data,version';
   var subs = new Set();
 
@@ -177,6 +189,32 @@
       var ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto';
       document.body.appendChild(ov);
+      function forgot(email0) {
+        ov.innerHTML = '<form id="gpc-forgot" class="card" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px" novalidate>' +
+          '<img src="icons/icon-192.png" alt="GPC" style="width:64px;height:64px;border-radius:14px;align-self:center">' +
+          '<div style="text-align:center"><h1 style="margin:4px 0 0;font-size:22px">Mot de passe oublié</h1><div class="mut sm" style="margin-top:6px">Écrivez votre adresse e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</div></div>' +
+          '<div class="f"><label for="fg-e">Adresse e-mail</label><input id="fg-e" type="email" autocomplete="email" inputmode="email" required value="' + String(email0 || '').replace(/"/g, '') + '"></div>' +
+          '<div id="fg-m" class="note" role="alert" hidden></div>' +
+          '<button class="btn" type="submit" id="fg-b">Envoyer le lien</button>' +
+          '<button class="btn ghost" type="button" id="fg-r">Retour à la connexion</button></form>';
+        ov.querySelector('#fg-r').onclick = function () { draw(''); };
+        ov.querySelector('#gpc-forgot').onsubmit = async function (ev) {
+          ev.preventDefault();
+          var em = ov.querySelector('#fg-e').value.trim().toLowerCase(), b = ov.querySelector('#fg-b'), m = ov.querySelector('#fg-m');
+          var say = function (t, bad) { m.hidden = false; m.className = 'note' + (bad ? ' red' : ' grn'); m.textContent = t; };
+          if (!em || em.indexOf('@') < 1) return say('Écrivez une adresse e-mail valide.', true);
+          b.disabled = true;
+          try {
+            var r = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+            if (r.error) {
+              b.disabled = false;
+              return say(/rate|limit|seconds/i.test(String(r.error.message)) ? 'Trop de demandes : attendez quelques minutes puis réessayez.' : 'Envoi impossible pour le moment. Réessayez, ou demandez à l’administrateur.', true);
+            }
+            say('Si cette adresse a un compte, un e-mail vient d’être envoyé. Ouvrez-le sur ce téléphone et touchez le lien. Pensez à regarder aussi les courriers indésirables (spam).');
+            setTimeout(function () { b.disabled = false; }, 30000);
+          } catch (e) { b.disabled = false; say('Pas de connexion internet. Réessayez.', true); }
+        };
+      }
       function draw(msg) {
         var up = mode === 'up';
         ov.innerHTML = '<form id="gpc-login" class="card" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px" novalidate>' +
@@ -188,8 +226,11 @@
           '<div id="lg-m" class="note red red" role="alert" ' + (msg ? '' : 'hidden') + '>' + (msg || '') + '</div>' +
           '<button class="btn" type="submit" id="lg-b">' + (up ? 'Créer mon compte' : 'Se connecter') + '</button>' +
           '<button class="btn ghost" type="button" id="lg-t">' + (up ? 'J\'ai déjà un compte' : 'Première visite ? Créer mon compte') + '</button>' +
+          (up ? '' : '<button class="btn ghost" type="button" id="lg-f">Mot de passe oublié ?</button>') +
           '</form>';
         ov.querySelector('#lg-t').onclick = function () { mode = up ? 'in' : 'up'; draw(''); };
+        var lf = ov.querySelector('#lg-f');
+        if (lf) lf.onclick = function () { forgot(ov.querySelector('#lg-e').value.trim()); };
         ov.querySelector('#gpc-login').onsubmit = async function (ev) {
           ev.preventDefault();
           var email = ov.querySelector('#lg-e').value.trim().toLowerCase(), pw = ov.querySelector('#lg-p').value;
@@ -210,12 +251,43 @@
           } catch (e) { fail('Pas de connexion internet. Réessayez.'); }
         };
       }
-      draw('');
+      draw(REC && REC.error ? 'Ce lien a expiré ou a déjà servi. Touchez « Mot de passe oublié ? » pour en recevoir un nouveau.' : '');
+    });
+  }
+  function recoveryUI() {
+    return new Promise(function (resolve) {
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto';
+      document.body.appendChild(ov);
+      sb.auth.setSession({ access_token: REC.access_token, refresh_token: REC.refresh_token }).then(function (r) {
+        if (r.error || !r.data || !r.data.session) { ov.remove(); resolve(null); return; }
+        ov.innerHTML = '<form id="gpc-newpw" class="card" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px" novalidate>' +
+          '<img src="icons/icon-192.png" alt="GPC" style="width:64px;height:64px;border-radius:14px;align-self:center">' +
+          '<div style="text-align:center"><h1 style="margin:4px 0 0;font-size:22px">Nouveau mot de passe</h1><div class="mut sm" style="margin-top:6px">Choisissez un mot de passe (8 caractères minimum) que vous retiendrez.</div></div>' +
+          '<div class="f"><label for="np-1">Nouveau mot de passe</label><input id="np-1" type="password" autocomplete="new-password" required></div>' +
+          '<div class="f"><label for="np-2">Confirmer le mot de passe</label><input id="np-2" type="password" autocomplete="new-password" required></div>' +
+          '<div id="np-m" class="note red" role="alert" hidden></div><button class="btn" type="submit" id="np-b">Enregistrer et entrer</button></form>';
+        ov.querySelector('#gpc-newpw').onsubmit = async function (ev) {
+          ev.preventDefault();
+          var p1 = ov.querySelector('#np-1').value, p2 = ov.querySelector('#np-2').value, m = ov.querySelector('#np-m'), b = ov.querySelector('#np-b');
+          var bad = function (t) { m.hidden = false; m.textContent = t; b.disabled = false; };
+          if (p1.length < 8) return bad('Mot de passe : 8 caractères minimum.');
+          if (p1 !== p2) return bad('Les deux mots de passe ne sont pas identiques.');
+          b.disabled = true;
+          try {
+            var u = await sb.auth.updateUser({ password: p1 });
+            if (u.error) return bad('Changement impossible : ' + (/same|different/i.test(String(u.error.message)) ? 'choisissez un mot de passe différent de l’ancien.' : 'réessayez, ou redemandez un lien.'));
+            ov.remove(); resolve(r.data.session);
+          } catch (e) { bad('Pas de connexion internet. Réessayez.'); }
+        };
+      }).catch(function () { ov.remove(); resolve(null); });
     });
   }
   function ensureSession() {
     if (!sessP) sessP = (async function () {
-      var g = await sb.auth.getSession(), session = g.data && g.data.session;
+      var session = null;
+      if (REC && REC.access_token) { try { session = await recoveryUI(); } catch (e) { session = null; } }
+      var g = session ? { data: { session: session } } : await sb.auth.getSession(); session = g.data && g.data.session;
       while (!session) session = await loginUI();
       me.id = session.user.id;
       try { var a = await sb.rpc('is_admin'); me.admin = a.data === true; } catch (e) { me.admin = false; }
